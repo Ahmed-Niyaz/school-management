@@ -3,8 +3,9 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { GraduationCap, Eye, EyeOff } from 'lucide-react';
+import { GraduationCap, Eye, EyeOff, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useTheme } from '../../context/ThemeContext';
 import { login as loginApi } from '../../api/auth.api';
 import { BRAND_NAME } from '../../config/brand';
 
@@ -15,6 +16,7 @@ const schema = yup.object({
 
 export default function LoginPage() {
   const { login }         = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate          = useNavigate();
   const [showPw, setShowPw] = useState(false);
   const [apiError, setApiError] = useState('');
@@ -52,6 +54,16 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+      {/* Theme toggle */}
+      <button
+        onClick={toggleTheme}
+        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="absolute top-4 right-4 p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
+        aria-label="Toggle theme"
+      >
+        {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+      </button>
+
       <div className="w-full max-w-md">
 
         {/* Logo */}
@@ -80,6 +92,7 @@ export default function LoginPage() {
                 autoComplete="username"
                 placeholder="Enter your username"
                 className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-colors
+                  bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500
                   ${errors.username
                     ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                     : 'border-gray-300 dark:border-gray-700 focus:border-primary-500 focus:ring-1 focus:ring-primary-500'}`}
@@ -101,6 +114,7 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   className={`w-full px-3 py-2.5 pr-10 rounded-lg border text-sm outline-none transition-colors
+                    bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500
                     ${errors.password
                       ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                       : 'border-gray-300 dark:border-gray-700 focus:border-primary-500 focus:ring-1 focus:ring-primary-500'}`}
