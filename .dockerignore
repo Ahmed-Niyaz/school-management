@@ -1,0 +1,9 @@
+**/node_modules
+**/target
+**/dist
+**/.git
+**/.idea
+**/*.log
+**/.DS_Store
+school-management-frontend/node_modules
+school-management-backend/target

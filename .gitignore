@@ -1,0 +1,11 @@
+# OS / editor junk
+.DS_Store
+*.log
+
+# Claude Code local project files
+.claude/
+
+# Dependencies / build output (also covered by sub-folder .gitignore files)
+**/node_modules/
+**/target/
+**/dist/

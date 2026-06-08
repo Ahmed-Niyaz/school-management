@@ -1,0 +1,46 @@
+# ──────────────────────────────────────────────────────────────────────────
+# Default profile: zero-setup in-memory H2 database.
+# Just run `./mvnw spring-boot:run` — no database install required.
+# Data is re-seeded fresh on every start (see DataInitializer).
+# To use PostgreSQL instead, run with: -Dspring-boot.run.profiles=postgres
+# ──────────────────────────────────────────────────────────────────────────
+spring:
+  application:
+    name: School-Management
+  datasource:
+    url: jdbc:h2:mem:schooldb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true        # browse data at http://localhost:8080/h2-console
+
+jwt:
+  secret: "${JWT_SECRET:7A25432A462D4A614E645267556B5870}" # override in prod via env var
+  expiration: 86400000 # 24 hours in milliseconds
+
+server:
+  port: ${PORT:8080}
+
+---
+# ──────────────────────────────────────────────────────────────────────────
+# PostgreSQL profile — activate with -Dspring-boot.run.profiles=postgres
+# ──────────────────────────────────────────────────────────────────────────
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/schoolManagementSystem
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
