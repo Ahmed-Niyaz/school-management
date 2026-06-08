@@ -50,7 +50,7 @@ export default function MyFeesPage() {
   return (
     <div className="max-w-3xl">
       {/* Summary cards */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-5 py-4">
           <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             {formatCurrency(feeStatus.totalDue)}
@@ -157,7 +157,7 @@ export default function MyFeesPage() {
             No payments recorded yet.
           </p>
         ) : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="border-b border-gray-100 dark:border-gray-800">
                 {['Receipt', 'Fee Type', 'Amount', 'Date', 'Mode', ''].map((h, i) => (
@@ -194,7 +194,7 @@ export default function MyFeesPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </div>

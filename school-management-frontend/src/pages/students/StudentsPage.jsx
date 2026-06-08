@@ -136,7 +136,7 @@ export default function StudentsPage() {
         </div>
       ) : (
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
                 {[
@@ -225,7 +225,7 @@ export default function StudentsPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-400 dark:text-gray-500">
             Showing {filtered.length} of {students.length} students
           </div>

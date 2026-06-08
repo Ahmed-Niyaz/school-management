@@ -187,7 +187,7 @@ export default function AcademicYearsPage() {
               placeholder="e.g. 2024-25"
             />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Start Date" required>
               <Input
                 type="date"

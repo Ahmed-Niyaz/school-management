@@ -116,7 +116,7 @@ export default function EnrollStudentPage() {
             <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-4">
               Personal Information
             </h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="First Name" error={errors.firstName?.message} required>
                 <Input {...register('firstName')} placeholder="Ravi" error={errors.firstName} />
               </FormField>
@@ -156,7 +156,7 @@ export default function EnrollStudentPage() {
             <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-4">
               Parent / Guardian
             </h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Parent Name" error={errors.parentName?.message} required>
                 <Input {...register('parentName')} placeholder="Suresh Kumar" error={errors.parentName} />
               </FormField>
@@ -213,7 +213,7 @@ export default function EnrollStudentPage() {
             </p>
 
             {createAccount && (
-              <div className="mt-4 ml-7 grid grid-cols-2 gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
+              <div className="mt-4 ml-7 grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
                 <FormField label="Username" error={errors.username?.message} required>
                   <Input
                     {...register('username')}

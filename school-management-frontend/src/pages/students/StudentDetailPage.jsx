@@ -240,7 +240,7 @@ export default function StudentDetailPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Personal Info */}
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
           <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3">
@@ -289,7 +289,7 @@ export default function StudentDetailPage() {
       {/* ── Edit Modal ─────────────────────────────────────────────────────── */}
       <Modal isOpen={editOpen} onClose={() => setEditOpen(false)} title="Edit Student Details">
         <form onSubmit={editForm.handleSubmit(handleEdit)} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="First Name" error={editForm.formState.errors.firstName?.message} required>
               <Input {...editForm.register('firstName')} />
             </FormField>

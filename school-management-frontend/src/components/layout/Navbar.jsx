@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../context/ThemeContext';
-import { LogOut, KeyRound, ChevronDown, User, Sun, Moon } from 'lucide-react';
+import { LogOut, KeyRound, ChevronDown, User, Sun, Moon, Menu } from 'lucide-react';
 import { BRAND_NAME } from '../../config/brand';
 
 const pageTitles = {
@@ -25,7 +25,7 @@ const pageTitles = {
   '/change-password':    'Change Password',
 };
 
-export default function Navbar() {
+export default function Navbar({ onMenuClick = () => {} }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate         = useNavigate();
@@ -52,8 +52,17 @@ export default function Navbar() {
   };
 
   return (
-    <header className="h-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-6 z-10">
-      <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h1>
+    <header className="h-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-4 sm:px-6 z-10">
+      <div className="flex items-center gap-2">
+        <button
+          onClick={onMenuClick}
+          className="lg:hidden p-2 -ml-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
+          aria-label="Open menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{title}</h1>
+      </div>
 
       <div className="flex items-center gap-2">
         {/* Theme toggle */}

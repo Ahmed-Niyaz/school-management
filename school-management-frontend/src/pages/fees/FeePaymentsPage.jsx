@@ -198,7 +198,7 @@ export default function FeePaymentsPage() {
       {!loadingData && feeStatus && (
         <>
           {/* Summary cards */}
-          <div className="grid grid-cols-3 gap-4 mb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-5">
             {[
               { label: 'Annual Due',  value: formatCurrency(feeStatus.totalDue),
                 color: 'text-gray-900 dark:text-gray-100' },
@@ -300,7 +300,7 @@ export default function FeePaymentsPage() {
                 No payments recorded yet.
               </p>
             ) : (
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
                 <thead>
                   <tr className="border-b border-gray-100 dark:border-gray-800">
                     {['Receipt', 'Fee Type', 'Amount', 'Date', 'Mode', 'Remarks', ''].map((h, i) => (
@@ -338,7 +338,7 @@ export default function FeePaymentsPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
         </>
@@ -371,7 +371,7 @@ export default function FeePaymentsPage() {
             </select>
           </FormField>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Amount (₹)" required>
               <Input
                 type="number" min="1" step="0.01"

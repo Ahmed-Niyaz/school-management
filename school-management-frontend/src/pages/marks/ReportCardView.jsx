@@ -55,7 +55,7 @@ function ExamCard({ result }) {
 
       {/* Subject breakdown */}
       {result.subjectMarks.length > 0 ? (
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
           <thead>
             <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
               <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
@@ -100,7 +100,7 @@ function ExamCard({ result }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : (
         <p className="text-sm text-gray-400 dark:text-gray-500 px-5 py-4">No marks entered yet.</p>
       )}

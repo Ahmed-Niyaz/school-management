@@ -167,7 +167,7 @@ export default function ViewAttendancePage() {
           {!dailyLoading && filteredDaily.length > 0 && (
             <>
               {/* Stats bar */}
-              <div className="grid grid-cols-4 gap-3 mb-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                 {[
                   { label: 'Present',  count: filteredDaily.filter((r) => r.status === 'PRESENT').length,  color: 'bg-green-50 text-green-700 border-green-200' },
                   { label: 'Absent',   count: filteredDaily.filter((r) => r.status === 'ABSENT').length,   color: 'bg-red-50 text-red-700 border-red-200' },
@@ -182,7 +182,7 @@ export default function ViewAttendancePage() {
               </div>
 
               <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-                <table className="w-full text-sm">
+                <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
                   <thead>
                     <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
                       {['Student Code', 'Name', 'Status', 'Marked By'].map((h) => (
@@ -208,7 +208,7 @@ export default function ViewAttendancePage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </>
           )}
@@ -282,7 +282,7 @@ export default function ViewAttendancePage() {
                   <span className="ml-1 text-orange-600 font-medium">75% minimum required</span>
                 </p>
               </div>
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-800">
                     <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Student</th>
@@ -315,7 +315,7 @@ export default function ViewAttendancePage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
           )}
 

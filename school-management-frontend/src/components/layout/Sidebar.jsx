@@ -34,7 +34,7 @@ const studentNav = [
   { label: 'My Fees',       to: '/my-fees',       icon: DollarSign },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ open = false, onClose = () => {} }) {
   const { user } = useAuth();
 
   const navItems =
@@ -43,7 +43,12 @@ export default function Sidebar() {
     studentNav;
 
   return (
-    <aside className="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col">
+    <aside
+      className={`fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col
+        transform transition-transform duration-200 ease-in-out
+        lg:static lg:z-auto lg:translate-x-0
+        ${open ? 'translate-x-0' : '-translate-x-full'}`}
+    >
       {/* Logo */}
       <div className="h-16 flex items-center px-6 border-b border-gray-200 dark:border-gray-800">
         <div className="flex items-center gap-2.5">
@@ -61,6 +66,7 @@ export default function Sidebar() {
             key={to}
             to={to}
             end={to === '/dashboard'}
+            onClick={onClose}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive

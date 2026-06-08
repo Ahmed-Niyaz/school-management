@@ -263,7 +263,7 @@ export default function ExamsPage() {
             <Input type="date" value={form.examDate}
               onChange={(e) => setForm((f) => ({ ...f, examDate: e.target.value }))} />
           </FormField>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Total Marks (per subject)" required>
               <Input type="number" min="1" value={form.totalMarks}
                 onChange={(e) => setForm((f) => ({ ...f, totalMarks: e.target.value }))}

@@ -127,7 +127,7 @@ export default function TeachersPage() {
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="Add Teacher" maxWidth="max-w-xl">
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="First Name" required>
               <Input value={form.firstName} onChange={set('firstName')} placeholder="Anita" />
             </FormField>
@@ -135,7 +135,7 @@ export default function TeachersPage() {
               <Input value={form.lastName} onChange={set('lastName')} placeholder="Sharma" />
             </FormField>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Employee Code" required>
               <Input value={form.employeeCode} onChange={set('employeeCode')} placeholder="EMP-004" />
             </FormField>
@@ -149,7 +149,7 @@ export default function TeachersPage() {
 
           <div className="pt-2 border-t border-gray-100 dark:border-gray-800">
             <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3 mt-3">Login credentials</p>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Username" required>
                 <Input value={form.username} onChange={set('username')} placeholder="teacher4" />
               </FormField>

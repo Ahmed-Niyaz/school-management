@@ -129,7 +129,7 @@ export default function MyAttendancePage() {
               {MONTHS[selectedMonth - 1]} {selectedYear} · {sortedRecords.length} records
             </p>
           </div>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="border-b border-gray-200 dark:border-gray-800">
                 {['Date', 'Day', 'Status', 'Section'].map((h) => (
@@ -165,7 +165,7 @@ export default function MyAttendancePage() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </div>
